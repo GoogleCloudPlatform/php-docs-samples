@@ -83,9 +83,9 @@ class visionTest extends TestCase
     {
         $path = __DIR__ . '/data/face.png';
         $output = $this->runFunctionSnippet('detect_face', ['path' => $path]);
-        $this->assertStringContainsString('Anger: ', $output);
-        $this->assertStringContainsString('Joy: ', $output);
-        $this->assertStringContainsString('Surprise: ', $output);
+        $this->assertStringContainsString('Under Exposed: ', $output);
+        $this->assertStringContainsString('Blurred: ', $output);
+        $this->assertStringContainsString('Headwear: ', $output);
     }
 
     public function testFaceCommandGcs()
@@ -94,9 +94,9 @@ class visionTest extends TestCase
 
         $path = 'gs://' . $bucketName . '/vision/face.png';
         $output = $this->runFunctionSnippet('detect_face_gcs', ['path' => $path]);
-        $this->assertStringContainsString('Anger: ', $output);
-        $this->assertStringContainsString('Joy: ', $output);
-        $this->assertStringContainsString('Surprise: ', $output);
+        $this->assertStringContainsString('Under Exposed: ', $output);
+        $this->assertStringContainsString('Blurred: ', $output);
+        $this->assertStringContainsString('Headwear: ', $output);
     }
 
     public function testFaceCommandWithImageLackingFaces()
