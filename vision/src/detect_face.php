@@ -59,14 +59,14 @@ function detect_face(string $path, string $outFile = null)
 
     printf('%d faces found:' . PHP_EOL, count($faces));
     foreach ($faces as $face) {
-        $anger = $face->getAngerLikelihood();
-        printf('Anger: %s' . PHP_EOL, $likelihoodName[$anger]);
+        $isUnderExposed = $annotation->getUnderExposedLikelihood();
+        printf('Under Exposed: %s' . PHP_EOL, $likelihoodName[$isUnderExposed]);
 
-        $joy = $face->getJoyLikelihood();
-        printf('Joy: %s' . PHP_EOL, $likelihoodName[$joy]);
+        $isBlurred = $annotation->getBlurredLikelihood();
+        printf('Blurred: %s' . PHP_EOL, $likelihoodName[$isBlurred]);
 
-        $surprise = $face->getSurpriseLikelihood();
-        printf('Surprise: %s' . PHP_EOL, $likelihoodName[$surprise]);
+        $isHeadwear = $annotation->getHeadwearLikelihood();
+        printf('Headwear: %s' . PHP_EOL, $likelihoodName[$isHeadwear]);
 
         # get bounds
         $vertices = $face->getBoundingPoly()->getVertices();
