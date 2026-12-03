@@ -29,6 +29,10 @@ use Google\Cloud\Storage\StorageClient;
 /**
  * Generate a v2 signed URL for downloading an object.
  *
+ * Warning: V2 signed URLs do not include query parameters in the signature,
+ * so query parameters can be added, removed, or altered after signing. Use V4
+ * signed URLs instead (see get_object_v4_signed_url.php).
+ *
  * @param string $bucketName The name of your Cloud Storage bucket.
  *        (e.g. 'my-bucket')
  * @param string $objectName The name of your Cloud Storage object.
@@ -40,7 +44,12 @@ function get_object_v2_signed_url(string $bucketName, string $objectName): void
     $bucket = $storage->bucket($bucketName);
     $object = $bucket->object($objectName);
     # This URL is valid for 1 hour
-    $url = $object->signedUrl(new \DateTime('next hour'));
+    $url = $object->signedUrl(
+        new \DateTime('next hour'),
+        [
+            'version' => 'v2',
+        ]
+    );
 
     printf('The signed url for %s is %s\n', $objectName, $url);
 }
