@@ -54,7 +54,7 @@ function detect_face_gcs(string $path)
 
     printf('%d faces found:' . PHP_EOL, count($faces));
     foreach ($faces as $face) {
-$isUnderExposed = $face->getUnderExposedLikelihood();
+        $isUnderExposed = $face->getUnderExposedLikelihood();
         printf('Under Exposed: %s' . PHP_EOL, $likelihoodName[$isUnderExposed]);
 
         $isBlurred = $face->getBlurredLikelihood();
