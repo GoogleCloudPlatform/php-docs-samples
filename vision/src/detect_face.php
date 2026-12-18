@@ -59,13 +59,13 @@ function detect_face(string $path, string $outFile = null)
 
     printf('%d faces found:' . PHP_EOL, count($faces));
     foreach ($faces as $face) {
-        $isUnderExposed = face->getUnderExposedLikelihood();
+        $isUnderExposed = $face->getUnderExposedLikelihood();
         printf('Under Exposed: %s' . PHP_EOL, $likelihoodName[$isUnderExposed]);
 
-        $isBlurred = face->getBlurredLikelihood();
+        $isBlurred = $face->getBlurredLikelihood();
         printf('Blurred: %s' . PHP_EOL, $likelihoodName[$isBlurred]);
 
-        $isHeadwear = face->getHeadwearLikelihood();
+        $isHeadwear = $face->getHeadwearLikelihood();
         printf('Headwear: %s' . PHP_EOL, $likelihoodName[$isHeadwear]);
 
         # get bounds
